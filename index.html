@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>  أجمل سنة</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Lock Screen -->
+    <div id="lock-screen" class="active">
+        <div class="lock-container">
+            <i class="fa-solid fa-lock lock-icon"></i>
+            <h2>تاريخنا المميز 💖</h2>
+            <p>أدخلي الرمز السري  ...</p>
+            <div class="pin-display" id="pin-display">
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+            </div>
+            <div class="keypad" id="keypad">
+                <button class="key" data-value="1">1</button>
+                <button class="key" data-value="2">2</button>
+                <button class="key" data-value="3">3</button>
+                <button class="key" data-value="4">4</button>
+                <button class="key" data-value="5">5</button>
+                <button class="key" data-value="6">6</button>
+                <button class="key" data-value="7">7</button>
+                <button class="key" data-value="8">8</button>
+                <button class="key" data-value="9">9</button>
+                <button class="key" data-value="clear"><i class="fa-solid fa-delete-left"></i></button>
+                <button class="key" data-value="0">0</button>
+                <button class="key key-hidden"></button>
+            </div>
+            <p class="error-msg" id="pin-error">الرمز غير صحيح، حاولي مرة ثانية 💕</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div id="main-content" class="hidden">
+        
+        <!-- Floating Hearts Canvas -->
+        <canvas id="hearts-canvas"></canvas>
+
+        <!-- Music Toggle -->
+        <button id="music-toggle" class="music-btn">
+            <i class="fa-solid fa-music"></i>
+        </button>
+        <audio id="bg-music" loop>
+            <!-- Using a royalty free romantic piano track -->
+            <source src="https://cdn.pixabay.com/download/audio/2022/01/18/audio_821ce7d2b2.mp3?filename=romantic-piano-106516.mp3" type="audio/mpeg">
+        </audio>
+
+        <!-- Section 1: Name Reveal -->
+        <section id="name-reveal" class="section screen-height flex-center">
+            <div class="reveal-content">
+                <h1 id="typewriter-text" class="glow-text main-name"></h1>
+                <h2 id="typewriter-subtext" class="sub-name hidden"></h2>
+            </div>
+            <div class="scroll-indicator">
+                <i class="fa-solid fa-chevron-down"></i>
+                <i class="fa-solid fa-chevron-down"></i>
+            </div>
+        </section>
+
+        <!-- Section 2: Hero Section -->
+        <section id="hero-section" class="section flex-center text-center">
+            <div class="glass-card">
+                <h2 class="romantic-script fade-in-scroll">من 23 أبريل… واليوم هذا صار مميز واحلى صدفة ❤️</h2>
+                <p class="fade-in-scroll">أجمل دنيتي، وأحلى أيامي، صدفة عمري اللي مستحيل أنساها.</p>
+            </div>
+        </section>
+
+        <!-- Section 3: Timeline Auto Memories -->
+        <section id="timeline-section" class="section">
+            <h2 class="section-title text-center fade-in-scroll">ذكرياتنا الحلوة 🕰️</h2>
+            <div class="timeline">
+                <div class="timeline-item fade-in-scroll">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>احلى بداية  💫</h3>
+                        <p>يوم تعرفت عليك وكانت احلى بداية .</p>
+                    </div>ذ
+                </div>
+                <div class="timeline-item fade-in-scroll">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>لحظة حسّيت فيها إنك غير عن الكل ❤️</h3>
+                        <p>من جلست معك وعرفتك اكثر عرفت انك غير عن الكل .</p>
+                    </div>
+                </div>
+                <div class="timeline-item fade-in-scroll">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>هذا غير جمالك 😍</h3>
+                        <p>انتي اجمل شي انخلق بهالكون يا روحي ودنيتي.</p>
+                    </div>
+                </div>
+                <div class="timeline-item fade-in-scroll">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>اليوم كملنا سنة سوا 💕</h3>
+                        <p>كل يوم يمر أحبك أكثر، وكل لحظة معك تسوى الدنيا وما فيها .</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Progress Bar -->
+        <section id="progress-section" class="section text-center">
+            <h2 class="section-title fade-in-scroll">رحلتنا مع بعض 💖</h2>
+            <div class="progress-wrap fade-in-scroll">
+                <div class="progress-labels">
+                    <span>البداية 🌱</span>
+                    <span>أول شعور جميل 💫</span>
+                    <span>جمالك 😍😘</span>
+                    <span>اليوم ❤️</span>
+                </div>
+                <div class="progress-line-container">
+                    <div class="progress-line" id="progress-line"></div>
+                    <div class="progress-hearts">
+                        <i class="fa-solid fa-heart stage-heart" style="left: 0%;"></i>
+                        <i class="fa-solid fa-heart stage-heart" style="left: 33%;"></i>
+                        <i class="fa-solid fa-heart stage-heart" style="left: 66%;"></i>
+                        <i class="fa-solid fa-heart stage-heart" style="left: 100%;"></i>
+                    </div>
+                </div>
+                <div class="progress-message hidden" id="progress-message">
+                    <h3>كملنا سنة مع بعض يا حبيبتي.... وأجمل سنة بحياتي 💕</h3>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Cute Cats Section -->
+        <section id="cute-section" class="section">
+            <h2 class="section-title text-center fade-in-scroll">عشانك تحبين الـ  🐱</h2>
+            <div class="cute-grid">
+                <div class="cute-card fade-in-scroll">
+                    <img src="images/catimg1.jpeg" alt="Cute Cat 1">
+                    <div class="cute-overlay"><i class="fa-solid fa-heart"></i></div>
+                </div>
+                <div class="cute-card fade-in-scroll">
+                    <img src="images/catimg2.jpeg" alt="Cute Cat 2">
+                    <div class="cute-overlay"><i class="fa-solid fa-heart"></i></div>
+                </div>
+                <div class="cute-card fade-in-scroll">
+                    <img src="images/catimg3.jpeg" alt="Cute Cat 3">
+                    <div class="cute-overlay"><i class="fa-solid fa-heart"></i></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Love Letters -->
+        <section id="love-letters" class="section">
+            <h2 class="section-title text-center fade-in-scroll">رسائل قلبي 💌</h2>
+            <h4 class="text-center subtitle fade-in-scroll">اضغطي على الرسالة </h4>
+            <div class="cards-container">
+                <div class="love-card fade-in-scroll">
+                    <div class="card-inner">
+                        <div class="card-front"><i class="fa-solid fa-envelope-open-text"></i> رسالة رقم ١</div>
+                        <div class="card-back">حبيبتي... وجودك بحياتي غيّر كل شيء  ❤️</div>
+                    </div>
+                </div>
+                <div class="love-card fade-in-scroll">
+                    <div class="card-inner">
+                        <div class="card-front"><i class="fa-solid fa-envelope-open-text"></i> رسالة رقم ٢</div>
+                        <div class="card-back">معك حتى الأيام العادية تصير ذكرى حلوة وكل يوم معك هو عيد 💕</div>
+                    </div>
+                </div>
+                <div class="love-card fade-in-scroll">
+                    <div class="card-inner">
+                        <div class="card-front"><i class="fa-solid fa-envelope-open-text"></i> رسالة رقم ٣</div>
+                        <div class="card-back">أنا ما اخترتك صدفة… أنا كنت محظوظ فيك ✨</div>
+                    </div>
+                </div>
+                <div class="love-card fade-in-scroll">
+                    <div class="card-inner">
+                        <div class="card-front"><i class="fa-solid fa-envelope-open-text"></i> رسالة رقم ٤</div>
+                        <div class="card-back">كل تفاصيلك، ضحكتك، وكلامك وجمالك... تخليني أحبك أكثر وأكثر 🌹</div>
+                    </div>
+                </div>
+                <div class="love-card fade-in-scroll">
+                    <div class="card-inner">
+                        <div class="card-front"><i class="fa-solid fa-envelope-open-text"></i> رسالة رقم ٥</div>
+                        <div class="card-back">أنتِ مو بس حبيبتي، أنتِ راحتي وسعادتي وأجمل صدفة بحياتي 💖</div>
+                    </div>
+                </div>
+                <div class="love-card fade-in-scroll">
+                    <div class="card-inner">
+                        <div class="card-front"><i class="fa-solid fa-envelope-open-text"></i> رسالة رقم ٦</div>
+                        <div class="card-back">وعدتك أبقى معك دايماً، واليوم أجدد هالوعد... أحبك واعشقك والله لايحرمني منك ويجعلني عند حسن ظنك يا احلى من خلق ربي 💍</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 7: Surprise -->
+        <section id="surprise-section" class="section text-center screen-height flex-center">
+            <div>
+                <button id="surprise-btn" class="magic-btn fade-in-scroll">اضغطي هنا  🎀</button>
+                <div id="surprise-content" class="hidden">
+                    <div class="surprise-message glass-card pulse-glow">
+                        <h2 class="romantic-script">أحبك... اليوم، وبكرة، وللأبد ❤️</h2>
+                        <p>هذي مجرد بداية لرحلتنا الطويلة. تذكرين كل لحظة حلوة عشناها مع بعض؟ هذي كلها ولا شيء مقارنة باللي جاي. الله يخليك لي، ولا يحرمني من هالوجة الحلو والقلب الطيب الجميل. سنة سعيدة لنا مع بعض يا روحي, وعقبال الف سنه وعسى كل سنيننا الجاية كلها فرح وحب وسعادة.</p>
+                        <div class="surprise-images">
+                            <img src="images/giftimg1.jpg" alt="Roses">
+                            <img src="images/giftimg2.jpg" alt="Hearts">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
